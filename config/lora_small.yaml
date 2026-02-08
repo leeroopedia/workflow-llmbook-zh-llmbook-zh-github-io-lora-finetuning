@@ -1,0 +1,33 @@
+# Small LoRA configuration for quick experiments
+# ================================================
+
+# Model
+model_name_or_path: "meta-llama/Llama-2-7b-hf"
+
+# Dataset
+dataset: "data/alpaca_sample.json"
+
+# Sequence length
+model_max_length: 512
+
+# LoRA hyperparameters (smaller rank for faster iteration)
+lora: true
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.1
+
+# Training
+output_dir: "outputs/lora-small-experiment"
+num_train_epochs: 1
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 3.0e-4
+warmup_ratio: 0.03
+lr_scheduler_type: "cosine"
+logging_steps: 5
+save_strategy: "epoch"
+save_only_model: true
+bf16: true
+
+# Adapter merging
+merge_adapters: true

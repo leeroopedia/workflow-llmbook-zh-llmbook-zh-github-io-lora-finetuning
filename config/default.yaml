@@ -1,0 +1,33 @@
+# LoRA Fine-tuning Configuration
+# ================================
+
+# Model
+model_name_or_path: "meta-llama/Llama-2-7b-hf"
+
+# Dataset
+dataset: "data/alpaca_sample.json"
+
+# Sequence length
+model_max_length: 2048
+
+# LoRA hyperparameters
+lora: true
+lora_r: 16
+lora_alpha: 16
+lora_dropout: 0.05
+
+# Training
+output_dir: "outputs/lora-llama2-7b"
+num_train_epochs: 3
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 8
+learning_rate: 2.0e-4
+warmup_ratio: 0.03
+lr_scheduler_type: "cosine"
+logging_steps: 10
+save_strategy: "epoch"
+save_only_model: true
+bf16: true
+
+# Adapter merging
+merge_adapters: true
